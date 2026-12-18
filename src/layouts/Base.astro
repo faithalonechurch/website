@@ -1,0 +1,105 @@
+---
+import '../styles/site.css';
+import Mark from '../components/Mark.astro';
+import { site, nav, place } from '../data/site.js';
+
+const { title, description = site.description } = Astro.props;
+const pageTitle = title ? `${title} | ${site.name}` : site.name;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const shareImage = new URL(site.shareImage, Astro.site);
+const groups = nav.filter((n) => n.items);
+const singles = nav.filter((n) => !n.items);
+const follow = [['Facebook', site.facebook], ['YouTube', site.youtube], ['Spotify', site.spotify], ['Give', site.give]].filter(([, href]) => href);
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{pageTitle}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:site_name" content={site.name}>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content={pageTitle}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={shareImage}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content={site.name}>
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="band">
+  <div class="wrap bar">
+    <a class="brand" href="/"><Mark /><span class="wordmark"><b>{site.wordmark[0]}</b> {site.wordmark[1]}</span></a>
+    <nav class="main" aria-label="Main">
+      {nav.map((n) => n.items ? (
+        <div class="has-sub">
+          <a href={n.href} aria-haspopup="true">{n.label} <i></i></a>
+          <div class="drop">{n.items.map((i) => <a href={i.href}>{i.label}</a>)}</div>
+        </div>
+      ) : (
+        <a href={n.href}>{n.label}</a>
+      ))}
+    </nav>
+    <button class="menu-btn" aria-expanded="false" aria-controls="sheet"><span></span><b>Menu</b></button>
+  </div>
+</header>
+{place.temporary && place.notice && (
+  <div class="notice"><div class="wrap">{place.notice} <a href="/plan-your-visit/#where">More info</a></div></div>
+)}
+<div class="sheet" id="sheet" hidden>
+  <div class="wrap">
+    {singles.map((n) => <a href={n.href}>{n.label}</a>)}
+    {groups.map((g) => (
+      <Fragment><h4>{g.label}</h4>{g.items.map((i) => <a href={i.href}>{i.label}</a>)}</Fragment>
+    ))}
+  </div>
+</div>
+
+<main><slot /></main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <a class="brand" href="/"><Mark /><span class="wordmark"><b>{site.wordmark[0]}</b> {site.wordmark[1]}</span></a>
+      <p>{site.worship}{place.address && <Fragment><br>{place.name && <Fragment>{place.name}<br></Fragment>}{place.address[0]}<br>{place.address[1]}</Fragment>}</p>
+    </div>
+    <div>
+      <h4>The church</h4>
+      {nav.flatMap((n) => n.items ?? [n]).map((i) => <a href={i.href}>{i.label}</a>)}
+    </div>
+    {(follow.length > 0 || site.email) && (
+      <div>
+        <h4>Connect</h4>
+        {site.email && <a href={`mailto:${site.email}`}>Email us</a>}
+        {follow.map(([label, href]) => <a href={href}>{label}</a>)}
+      </div>
+    )}
+  </div>
+  {site.smallPrint && <div class="wrap"><p class="small-print">{site.smallPrint}</p></div>}
+</footer>
+
+<script is:inline>
+(function () {
+  var b = document.querySelector('.menu-btn'), s = document.getElementById('sheet');
+  b.addEventListener('click', function () {
+    var open = s.hidden;
+    s.hidden = !open;
+    b.setAttribute('aria-expanded', open);
+    b.querySelector('b').textContent = open ? 'Close' : 'Menu';
+    document.body.classList.toggle('menu-open', open);
+  });
+})();
+</script>
+</body>
+</html>

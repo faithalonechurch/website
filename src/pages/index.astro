@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import Mark from '../components/Mark.astro';
+import LatestSermon from '../components/LatestSermon.astro';
+import { site, place, team, home_page as home } from '../data/site.js';
+---
+<Base>
+  <div class="hero">
+    <div class="wrap">
+      <Mark />
+      <p class="eyebrow">{home.eyebrow}</p>
+      <h1>{home.heading[0]} <em>{home.heading[1]}</em></h1>
+      <p class="sub">{home.welcome}</p>
+      <div class="actions">
+        <a class="btn" href="/plan-your-visit/">Plan your visit</a>
+        <a class="btn line" href="#sermons">Listen to a sermon</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="when">
+    <div class="wrap">
+      <div class="card">
+        <div><div class="label">Worship</div><div class="big">{site.worship}</div></div>
+        {place.sundaySchool && <div><div class="label">Sunday school</div><div class="big">{place.sundaySchool}</div></div>}
+        {place.address && (
+          <div>
+            <div class="label">{place.temporary ? 'Where, for now' : 'Where'}</div>
+            <div class="addr">{place.name && <Fragment><b>{place.name}</b><br></Fragment>}{place.address[0]}<br>{place.address[1]}</div>
+            {place.note && <div class="note">{place.note}</div>}
+          </div>
+        )}
+        {place.directions
+          ? <a class="btn line" href={place.directions}>Get directions</a>
+          : <a class="btn line" href="/plan-your-visit/">What to expect</a>}
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Your first Sunday</p>
+      <h2>What to expect</h2>
+      <div class="qa">
+        {home.expect.map(([q, a]) => <div><h3>{q}</h3><p>{a}</p></div>)}
+      </div>
+      <a class="btn line" href="/plan-your-visit/">More about visiting</a>
+    </div>
+  </section>
+
+  <section class="sermons" id="sermons">
+    <div class="wrap grid">
+      <LatestSermon />
+      <div class="find">
+        <p class="eyebrow">Sermons</p>
+        <h2>{home.sermons.heading}</h2>
+        <p>{home.sermons.text}</p>
+        <form class="search" action={`${site.sermons}/`}>
+          <input name="q" placeholder={home.sermons.placeholder} aria-label="Search sermons">
+          <button>Search</button>
+        </form>
+        <ul>
+          <li><a href={`${site.sermons}/topics/`}>Browse by topic</a></li>
+          <li><a href={`${site.sermons}/scripture/`}>Browse by Scripture</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {team.length > 0 && (
+    <section class="elders">
+      <div class="wrap">
+        <div class="head"><p class="eyebrow">Our leaders</p><h2>Who leads the church</h2></div>
+        <div class="people">
+          {team.map((t) => <div class="person"><div><b>{t.name}</b><span>{t.role}</span></div></div>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="cta">
+    <div class="wrap">
+      <p class="eyebrow">{home.closing.eyebrow}</p>
+      <h2>{home.closing.heading}</h2>
+      <p class="lede">{home.closing.text}</p>
+      <div class="actions">
+        <a class="btn" href="/plan-your-visit/">Plan your visit</a>
+        <a class="btn line" href="/what-we-believe/">What we believe</a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,35 @@
+---
+// The newest sermon. Filled in when the site is built, then refreshed in the
+// browser so it stays current between builds.
+import { site } from '../data/site.js';
+import { latestSermon } from '../lib/latest.js';
+
+const s = await latestSermon();
+const meta = s ? [s.speaker, s.passage, s.date, s.minutes && `${s.minutes} min`].filter(Boolean).join(' · ') : '';
+---
+<div class="latest" data-latest={`${site.sermons}/latest.json`}>
+  <p class="eyebrow">Latest sermon</p>
+  <h3 data-f="title">{s ? s.title : 'Listen to a sermon'}</h3>
+  <div class="meta" data-f="meta">{meta}</div>
+  <p data-f="summary">{s ? s.summary : 'Every sermon is on our sermons site, with its recording and a full transcript.'}</p>
+  <div class="chips" data-f="topics">{s && (s.topics ?? []).map((t) => <span class="chip">{t}</span>)}</div>
+  <a class="btn" data-f="url" href={s ? s.url : site.sermons}>Listen now</a>
+</div>
+
+<script is:inline>
+document.querySelectorAll('[data-latest]').forEach(function (card) {
+  fetch(card.dataset.latest).then(function (r) { return r.ok ? r.json() : null; }).then(function (s) {
+    if (!s || !s.title || !s.url) return;
+    var f = function (n) { return card.querySelector('[data-f="' + n + '"]'); };
+    f('title').textContent = s.title;
+    f('meta').textContent = [s.speaker, s.passage, s.date, s.minutes && s.minutes + ' min'].filter(Boolean).join(' · ');
+    f('summary').textContent = s.summary || '';
+    f('url').href = s.url;
+    var chips = f('topics');
+    chips.textContent = '';
+    (s.topics || []).forEach(function (t) {
+      var c = document.createElement('span'); c.className = 'chip'; c.textContent = t; chips.appendChild(c);
+    });
+  }).catch(function () {});
+});
+</script>

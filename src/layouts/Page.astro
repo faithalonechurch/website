@@ -1,0 +1,21 @@
+---
+// An inner page: a plain header, then the page content.
+// Markdown pages pass their front matter; .astro pages pass props directly.
+//   title, heading, eyebrow, subtitle, description
+//   prose   false when the page lays out its own content
+import Base from './Base.astro';
+
+const p = Astro.props.frontmatter ?? Astro.props;
+---
+<Base title={p.title} description={p.description}>
+  <div class="hero slim">
+    <div class="wrap">
+      {p.eyebrow && <p class="eyebrow">{p.eyebrow}</p>}
+      <h1>{p.heading ?? p.title}</h1>
+      {p.subtitle && <p class="sub">{p.subtitle}</p>}
+    </div>
+  </div>
+  <section>
+    <div class:list={['wrap', { prose: p.prose !== false }]}><slot /></div>
+  </section>
+</Base>
