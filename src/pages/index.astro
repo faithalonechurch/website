@@ -2,7 +2,11 @@
 import Base from '../layouts/Base.astro';
 import Mark from '../components/Mark.astro';
 import LatestSermon from '../components/LatestSermon.astro';
-import { site, place, team, home_page as home } from '../data/site.js';
+import FindAChurch from '../components/FindAChurch.astro';
+import { site, team, home_page as home } from '../data/site.js';
+
+const look = home.look.items.filter((i) => i.href);
+const guides = [['solafide.dev', site.project], ['The ChurchKit guides', site.guides]].filter(([, href]) => href);
 ---
 <Base>
   <div class="hero">
@@ -12,8 +16,8 @@ import { site, place, team, home_page as home } from '../data/site.js';
       <h1>{home.heading[0]} <em>{home.heading[1]}</em></h1>
       <p class="sub">{home.welcome}</p>
       <div class="actions">
-        <a class="btn" href="/plan-your-visit/">Plan your visit</a>
-        <a class="btn line" href="#sermons">Listen to a sermon</a>
+        <a class="btn" href="#look">See what is here</a>
+        <a class="btn line" href="/about/">About this demonstration</a>
       </div>
     </div>
   </div>
@@ -21,30 +25,26 @@ import { site, place, team, home_page as home } from '../data/site.js';
   <div class="when">
     <div class="wrap">
       <div class="card">
-        <div><div class="label">Worship</div><div class="big">{site.worship}</div></div>
-        {place.sundaySchool && <div><div class="label">Sunday school</div><div class="big">{place.sundaySchool}</div></div>}
-        {place.address && (
-          <div>
-            <div class="label">{place.temporary ? 'Where, for now' : 'Where'}</div>
-            <div class="addr">{place.name && <Fragment><b>{place.name}</b><br></Fragment>}{place.address[0]}<br>{place.address[1]}</div>
-            {place.note && <div class="note">{place.note}</div>}
-          </div>
-        )}
-        {place.directions
-          ? <a class="btn line" href={place.directions}>Get directions</a>
-          : <a class="btn line" href="/plan-your-visit/">What to expect</a>}
+        {home.card.map(([label, words]) => <div><div class="label">{label}</div><div class="big">{words}</div></div>)}
+        <a class="btn line" href="/about/">Read more</a>
       </div>
     </div>
   </div>
 
-  <section>
+  <section id="look">
     <div class="wrap">
-      <p class="eyebrow">Your first Sunday</p>
-      <h2>What to expect</h2>
-      <div class="qa">
-        {home.expect.map(([q, a]) => <div><h3>{q}</h3><p>{a}</p></div>)}
+      <p class="eyebrow">{home.look.eyebrow}</p>
+      <h2>{home.look.heading}</h2>
+      <p class="lede">{home.look.text}</p>
+      <div class="qa look">
+        {look.map((i) => (
+          <div>
+            <h3>{i.title}</h3>
+            <p>{i.text}</p>
+            <a class="go" href={i.href}>{i.link}</a>
+          </div>
+        ))}
       </div>
-      <a class="btn line" href="/plan-your-visit/">More about visiting</a>
     </div>
   </section>
 
@@ -63,6 +63,7 @@ import { site, place, team, home_page as home } from '../data/site.js';
           <li><a href={`${site.sermons}/topics/`}>Browse by topic</a></li>
           <li><a href={`${site.sermons}/scripture/`}>Browse by Scripture</a></li>
         </ul>
+        <p class="honest">{home.sermons.honest}</p>
       </div>
     </div>
   </section>
@@ -78,15 +79,16 @@ import { site, place, team, home_page as home } from '../data/site.js';
     </section>
   )}
 
-  <section class="cta">
+  <section class="made">
     <div class="wrap">
-      <p class="eyebrow">{home.closing.eyebrow}</p>
-      <h2>{home.closing.heading}</h2>
-      <p class="lede">{home.closing.text}</p>
+      <p class="eyebrow">{home.made.eyebrow}</p>
+      <h2>{home.made.heading}</h2>
+      <p class="lede">{home.made.text}</p>
       <div class="actions">
-        <a class="btn" href="/plan-your-visit/">Plan your visit</a>
-        <a class="btn line" href="/what-we-believe/">What we believe</a>
+        {guides.map(([label, href], i) => <a class:list={['btn', { line: i > 0 }]} href={href}>{label}</a>)}
       </div>
     </div>
   </section>
+
+  <FindAChurch />
 </Base>

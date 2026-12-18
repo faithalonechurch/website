@@ -3,10 +3,10 @@ layout: ../layouts/Page.astro
 title: What we believe
 eyebrow: What we believe
 heading: Five things, held together.
-description: What Faith Alone Church believes, in five short statements.
+description: The five solas, where the name Faith Alone comes from, in five short statements.
 ---
 
-<p class="lede">Our name is one of five short phrases Christians have used for five hundred years to say what the good news is. Each one answers a question.</p>
+<p class="lede">The name Faith Alone is the Latin <em>sola fide</em>, which is also the name of the project behind this demonstration church. It is one of five short phrases Christians have used for five hundred years to say what the good news is. Each one answers a question.</p>
 
 ## Scripture alone
 

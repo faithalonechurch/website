@@ -1,0 +1,21 @@
+---
+// There is no church here to attend: the encouragement to find one. A closing band on
+// the home page; with `inline`, a heading and paragraphs inside a page's text (the
+// About page). The words are in src/data/site.js.
+import { find_a_church as f } from '../data/site.js';
+const { inline = false } = Astro.props;
+---
+{inline ? (
+  <div class="find-a-church">
+    <h2>{f.heading}</h2>
+    {f.text.map((p) => <p>{p}</p>)}
+  </div>
+) : (
+  <section class="cta">
+    <div class="wrap">
+      <p class="eyebrow">{f.eyebrow}</p>
+      <h2>{f.heading}</h2>
+      {f.text.map((p) => <p class="lede">{p}</p>)}
+    </div>
+  </section>
+)}

@@ -1,0 +1,42 @@
+---
+import Page from '../layouts/Page.astro';
+import FindAChurch from '../components/FindAChurch.astro';
+import { site } from '../data/site.js';
+
+const host = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const accounts = [['a YouTube channel', site.youtube], ['a Spotify show', site.spotify], ['a Facebook Page', site.facebook]].filter(([, href]) => href);
+---
+<Page title="About this demonstration" eyebrow="About this demonstration" heading="A real church website, for a church that isn’t."
+  description={`${site.name} is not a real congregation. Why it exists, what on it is real and what is not, and who is behind it.`}>
+  <p class="lede">{site.name} is not a real congregation. It is the demonstration church for the tools from <a href={site.project}>{host(site.project)}</a>. The tools are built against it, tried on it first, and shown on it.</p>
+
+  <h2>Why it exists</h2>
+  <p>Tools for churches need a church to work on. A real church’s website and accounts are no place to try something new, and a real church’s sermons are not ours to show. So this church was set up the way a real one would be: a domain, an email account, a YouTube channel, a Spotify show, a Facebook Page and a sermons site.</p>
+  <p>New work on the tools is tried here before it reaches a real church. And a church weighing the tools can see them at work here, on a website much like its own.</p>
+
+  <h2>What is real</h2>
+  <ul>
+    <li><b>This website.</b> Built with Astro and published by GitHub Pages. {site.source && <Fragment>Its <a href={site.source}>source is public</a>.</Fragment>}</li>
+    {accounts.length > 0 && (
+      <li><b>The accounts.</b> {accounts.map(([label, href], i) => <Fragment>{i > 0 && (i === accounts.length - 1 ? ' and ' : ', ')}<a href={href}>{label}</a></Fragment>)}, each set up the way a church would set it up.</li>
+    )}
+    <li><b>The sermons site.</b> <a href={site.sermons}>{host(site.sermons)}</a>, made by the Sermon Indexer from the church’s own copy of ChurchKit.</li>
+    <li><b>The tools and the work they do.</b> Each sermon goes through the same steps a real church’s would: the recording is transcribed, its passage and topics are found, it is posted, and it is added to the sermons site.</li>
+  </ul>
+
+  <h2>What is not</h2>
+  <ul>
+    <li><b>The congregation.</b> Nobody meets. There is no building and no service to come to.</li>
+    <li><b>The preacher.</b> {site.preacher}, the name on the sermons, is a placeholder.</li>
+    <li><b>Who wrote the sermons.</b> Each one is written and voiced by AI for testing, and opens by saying so.</li>
+  </ul>
+
+  <h2>Who is behind it</h2>
+  <p>It is run by the Sola Fide project, at <a href={site.project}>{host(site.project)}</a>, which makes ChurchKit and the Sermon Indexer. The name is the project’s own: <em>sola fide</em> is Latin for “by faith alone”. {site.guides && <Fragment>The <a href={site.guides}>ChurchKit guides</a> say how it all works.</Fragment>}</p>
+
+  <h2>How to reach it</h2>
+  <p>Through the project on GitHub, at <a href={site.contact}>{host(site.contact)}</a>. This site gives no email address: there is no one here to answer one.</p>
+
+  <hr>
+  <FindAChurch inline />
+</Page>

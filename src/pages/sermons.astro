@@ -5,10 +5,11 @@ import { site, home_page as home } from '../data/site.js';
 const elsewhere = [['YouTube', site.youtube], ['Spotify', site.spotify]].filter(([, href]) => href);
 ---
 <Page title="Sermons" eyebrow="Sermons" heading={home.sermons.heading} prose={false}
-  description={`Every ${site.name} sermon, with its recording and a transcript. Search by word, topic or Scripture passage.`}>
+  description={`The ${site.name} test sermons, written and voiced by AI, each with its recording, transcript, Scripture and topics. Search by word, topic or passage.`}>
   <div class="sermon-page">
     <div class="prose">
       <p class="lede">{home.sermons.text} Open a transcript and you can jump straight to the part of a sermon you are looking for.</p>
+      <p class="honest">{home.sermons.honest}</p>
       <form class="search boxed" action={`${site.sermons}/`}>
         <input name="q" placeholder={home.sermons.placeholder} aria-label="Search sermons">
         <button>Search</button>

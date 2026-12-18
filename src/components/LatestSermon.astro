@@ -1,7 +1,7 @@
 ---
 // The newest sermon. Filled in when the site is built, then refreshed in the
 // browser so it stays current between builds.
-import { site } from '../data/site.js';
+import { site, home_page as home } from '../data/site.js';
 import { latestSermon } from '../lib/latest.js';
 
 const s = await latestSermon();
@@ -11,7 +11,7 @@ const meta = s ? [s.speaker, s.passage, s.date, s.minutes && `${s.minutes} min`]
   <p class="eyebrow">Latest sermon</p>
   <h3 data-f="title">{s ? s.title : 'Listen to a sermon'}</h3>
   <div class="meta" data-f="meta">{meta}</div>
-  <p data-f="summary">{s ? s.summary : 'Every sermon is on our sermons site, with its recording and a full transcript.'}</p>
+  <p data-f="summary">{s ? s.summary : home.sermons.fallback}</p>
   <div class="chips" data-f="topics">{s && (s.topics ?? []).map((t) => <span class="chip">{t}</span>)}</div>
   <a class="btn" data-f="url" href={s ? s.url : site.sermons}>Listen now</a>
 </div>
