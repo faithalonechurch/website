@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faith Alone Church</title>
+<meta name="description" content="Faith Alone Church. Saved by grace alone, through faith alone, in Christ alone.">
+<meta property="og:title" content="Faith Alone Church">
+<meta property="og:description" content="Saved by grace alone, through faith alone, in Christ alone.">
+<meta property="og:image" content="https://faithalone.dev/share.png">
+<meta property="og:url" content="https://faithalone.dev/">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="band">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/mark.svg" alt="" width="28" height="33"><span>Faith Alone Church</span></a>
+    <nav><a href="https://sermons.faithalone.dev">Sermons</a></nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <img class="hero-mark" src="/mark.svg" alt="" width="96" height="112">
+    <h1>Faith Alone Church</h1>
+    <p class="small">Sola Fide</p>
+    <blockquote>
+      <p>For it is by grace you have been saved through faith, and this not from yourselves; it is the gift of God, not by works, so that no one can boast.</p>
+      <cite>Ephesians 2:8&ndash;9</cite>
+    </blockquote>
+  </section>
+
+  <section class="wrap">
+    <h2>Sermons</h2>
+    <a class="card" id="latest" href="https://sermons.faithalone.dev">
+      <span class="label" id="latest-label">Every sermon</span>
+      <strong id="latest-title">Listen, watch, read and search</strong>
+      <span class="meta" id="latest-meta">Each sermon with its recording, its transcript and the passages it reads.</span>
+    </a>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Faith Alone Church</p>
+  <p class="fine">A demonstration church for <a href="https://solafide.dev">ChurchKit</a>.</p>
+</footer>
+
+<script>
+// Shows the newest sermon, from the small file the sermons site publishes.
+fetch('https://sermons.faithalone.dev/latest.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (s) {
+  if (!s || !s.title || !s.url) return;
+  var when = s.date ? new Date(s.date + 'T12:00:00').toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) : '';
+  document.getElementById('latest').href = s.url;
+  document.getElementById('latest-label').textContent = 'This week\u2019s sermon';
+  document.getElementById('latest-title').textContent = s.title;
+  document.getElementById('latest-meta').textContent = [when, s.speaker, s.passage].filter(Boolean).join(' \u00b7 ');
+}).catch(function () {});
+</script>
+</body>
+</html>

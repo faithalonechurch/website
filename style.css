@@ -1,0 +1,35 @@
+:root {
+  --bg: #e8e4da; --surface: #ffffff; --text: #070707; --muted: #6b685f; --line: #d3cec1;
+  --accent: #7d6019; --gold: #a8842f;
+  --serif: "Cormorant Garamond", Garamond, Georgia, serif;
+  --sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #070707; --surface: #0f0f0e; --text: #e8e4da; --muted: #99958c; --line: #24231f; --accent: #c9a24a; --gold: #c9a24a; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 var(--sans); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 56rem; margin: 0 auto; padding: 0 1.25rem; }
+.band { border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; justify-content: space-between; padding-top: .9rem; padding-bottom: .9rem; }
+.brand { display: flex; align-items: center; gap: .7rem; color: var(--text); font: 700 1.2rem/1 var(--serif); }
+.brand:hover { text-decoration: none; }
+nav a { color: var(--muted); }
+.hero { text-align: center; padding-top: 4.5rem; padding-bottom: 4rem; }
+.hero-mark { display: block; margin: 0 auto 1.2rem; }
+h1 { font: 600 clamp(2.4rem, 7vw, 4.2rem)/1.05 var(--serif); margin: 0; }
+.small { font-size: .8rem; font-weight: 500; letter-spacing: .32em; text-transform: uppercase; color: var(--muted); margin: 1.1rem 0 0; padding-left: .32em; }
+blockquote { max-width: 34rem; margin: 3rem auto 0; padding-top: 2.2rem; border-top: 2px solid var(--gold); }
+blockquote p { font: italic 500 1.5rem/1.4 var(--serif); margin: 0; }
+cite { display: block; margin-top: 1rem; font-style: normal; font-size: .9rem; color: var(--muted); }
+h2 { font: 700 1.5rem/1.2 var(--serif); margin: 0 0 .8rem; }
+.card { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1.3rem 1.4rem; color: var(--text); }
+.card:hover { text-decoration: none; border-color: var(--gold); }
+.card .label { display: block; font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.card strong { display: block; font: 700 1.6rem/1.2 var(--serif); margin: .35rem 0 .3rem; }
+.card .meta { color: var(--muted); font-size: .95rem; }
+footer.wrap { margin-top: 4.5rem; padding-top: 1.6rem; padding-bottom: 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+footer p { margin: 0 0 .3rem; }
+.fine { font-size: .85rem; }
