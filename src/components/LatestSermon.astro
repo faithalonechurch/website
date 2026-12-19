@@ -13,7 +13,7 @@ const meta = s ? [s.speaker, s.passage, s.date, s.minutes && `${s.minutes} min`]
   <div class="meta" data-f="meta">{meta}</div>
   <p data-f="summary">{s ? s.summary : home.sermons.fallback}</p>
   <div class="chips" data-f="topics">{s && (s.topics ?? []).map((t) => <span class="chip">{t}</span>)}</div>
-  <a class="btn" data-f="url" href={s ? s.url : site.sermons}>Listen now</a>
+  <a class="btn" data-f="url" href={s ? s.url : site.sermons}>{s && s.action ? `${s.action} now` : 'Listen now'}</a>
 </div>
 
 <script is:inline>
@@ -25,6 +25,7 @@ document.querySelectorAll('[data-latest]').forEach(function (card) {
     f('meta').textContent = [s.speaker, s.passage, s.date, s.minutes && s.minutes + ' min'].filter(Boolean).join(' · ');
     f('summary').textContent = s.summary || '';
     f('url').href = s.url;
+    if (s.action) f('url').textContent = s.action + ' now';
     var chips = f('topics');
     chips.textContent = '';
     (s.topics || []).forEach(function (t) {
