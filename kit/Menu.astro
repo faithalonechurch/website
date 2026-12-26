@@ -1,0 +1,40 @@
+---
+// A menu's behaviour, with no look and no layout. Put any markup inside <Menu>:
+//   a <button data-menu-button> and one element with data-menu, which the button opens and closes.
+// While it is open, <kit-menu> has the attribute data-open. Escape, a click elsewhere, and leaving it
+// by Tab close it. A <details> inside is a menu within the menu; opening one closes the others.
+// Whether the button shows, and at what width, is your CSS. Without JavaScript the menu simply shows:
+// write the closed state as   kit-menu:defined:not([data-open]) [data-menu] { display: none }
+---
+<kit-menu><slot /></kit-menu>
+<script>
+  class KitMenu extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector<HTMLElement>('[data-menu-button]');
+      const panel = this.querySelector<HTMLElement>('[data-menu]');
+      const subs = [...this.querySelectorAll('details')];
+      if (button && panel) {
+        panel.id ||= 'kit-menu-' + [...document.querySelectorAll('kit-menu')].indexOf(this);
+        button.setAttribute('aria-controls', panel.id);
+        button.setAttribute('aria-expanded', 'false');
+      }
+      const set = (open: boolean) => {
+        this.toggleAttribute('data-open', open);
+        button?.setAttribute('aria-expanded', String(open));
+        if (!open) subs.forEach((d) => (d.open = false));
+      };
+      button?.addEventListener('click', () => set(!this.hasAttribute('data-open')));
+      panel?.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) set(false); });
+      subs.forEach((d) => d.addEventListener('toggle', () => { if (d.open) subs.forEach((o) => { if (o !== d) o.open = false; }); }));
+      document.addEventListener('click', (e) => { if (!this.contains(e.target as Node)) set(false); });
+      this.addEventListener('focusout', (e) => { if (e.relatedTarget && !this.contains(e.relatedTarget as Node)) set(false); });
+      this.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        const sub = subs.find((d) => d.open && d.contains(document.activeElement));
+        if (sub) { sub.open = false; sub.querySelector('summary')?.focus(); }
+        else if (this.hasAttribute('data-open')) { set(false); button?.focus(); }
+      });
+    }
+  }
+  customElements.define('kit-menu', KitMenu);
+</script>

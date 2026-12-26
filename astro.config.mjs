@@ -1,9 +1,11 @@
 import { defineConfig } from 'astro/config';
+import church from './church.js';
+import kit from './kit/astro.mjs';
 
 export default defineConfig({
-  site: 'https://faithalone.dev',
-  // The old visit page, from before the site said plainly that it is a demonstration.
-  redirects: {
-    '/plan-your-visit': '/about/',
-  },
+  site: church.url,
+  integrations: [kit()],
+  devToolbar: { enabled: false },
+  // The minifier joins `font: 800 2rem/1 X` and `font-stretch: 75%` into a rule no browser reads.
+  vite: { build: { cssMinify: false } },
 });

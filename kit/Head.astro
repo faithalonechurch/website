@@ -1,0 +1,28 @@
+---
+// Everything a page's <head> needs besides its look: <Head title="Visit" description="…" />
+// `picture` is an address ('/sermons/pictures/x.jpg') or an imported photo; left out, it is church.sharePicture.
+import { getImage } from 'astro:assets';
+import { church, structuredData } from './church.mjs';
+import { canonical } from './sermons.mjs';
+const { title = '', description = church.description, picture = '', kind = 'website' } = Astro.props;
+const forSearch = Astro.url.pathname === '/' && structuredData();
+const full = title ? `${title} · ${church.name}` : church.name;
+const here = canonical(Astro.url.pathname) || new URL(Astro.url.pathname, church.url).href;
+const shown = picture && typeof picture === 'object' ? (await getImage({ src: picture, width: 1200, height: 630, fit: 'cover', format: 'jpeg' })).src : picture || '/share.jpg';
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{full}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={here} />
+<meta property="og:site_name" content={church.name} />
+<meta property="og:type" content={kind} />
+<meta property="og:title" content={title || church.name} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={here} />
+<meta property="og:image" content={new URL(shown, church.url).href} />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+{church.icon.endsWith('.svg') && <link rel="icon" href="/favicon.svg" type="image/svg+xml" />}
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+{forSearch && <script is:inline type="application/ld+json" set:html={forSearch} />}

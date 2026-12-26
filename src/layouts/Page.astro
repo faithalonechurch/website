@@ -1,21 +1,23 @@
 ---
-// An inner page: a plain header, then the page content.
-// Markdown pages pass their front matter; .astro pages pass props directly.
-//   title, heading, eyebrow, subtitle, description
-//   prose   false when the page lays out its own content
-import Base from './Base.astro';
-
-const p = Astro.props.frontmatter ?? Astro.props;
+import Head from '../../kit/Head.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { testChurch } from '../facts.js';
+import '../styles/site.css';
+import '../styles/sermons.css';
+const { title, description, picture, kind, over = false } = Astro.props;
 ---
-<Base title={p.title} description={p.description}>
-  <div class="hero slim">
-    <div class="wrap">
-      {p.eyebrow && <p class="eyebrow">{p.eyebrow}</p>}
-      <h1>{p.heading ?? p.title}</h1>
-      {p.subtitle && <p class="sub">{p.subtitle}</p>}
-    </div>
-  </div>
-  <section>
-    <div class:list={['wrap', { prose: p.prose !== false }]}><slot /></div>
-  </section>
-</Base>
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head {title} {description} {picture} {kind} />
+    <slot name="head" />
+  </head>
+  <body class:list={{ over }}>
+    <a class="skip" href="#content">Skip to the content</a>
+    <p class="test">{testChurch}</p>
+    <Header />
+    <main id="content" tabindex="-1"><slot /></main>
+    <Footer />
+  </body>
+</html>

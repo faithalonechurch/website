@@ -1,0 +1,17 @@
+---
+// Shows what is inside it only from one day to another (both included), on the church's own clock,
+// with no rebuild:  <Dated from="2026-06-01" until="2026-08-30"> … </Dated>
+// `not` turns it round: shown on every day outside those.
+import { church, today } from './church.mjs';
+const { from = '', until = '', not = false, as: Tag = 'div', ...rest } = Astro.props;
+const now = today();
+const inside = (!from || now >= from) && (!until || now <= until);
+---
+<Tag data-from={from} data-until={until} data-not={not ? '' : undefined} data-zone={church.timezone} hidden={inside === !!not} {...rest}><slot /></Tag>
+<script>
+  for (const el of document.querySelectorAll<HTMLElement>('[data-from][data-until]')) {
+    const now = new Intl.DateTimeFormat('en-CA', { timeZone: el.dataset.zone }).format(new Date());
+    const { from, until } = el.dataset;
+    el.hidden = ((!from || now >= from) && (!until || now <= until)) === ('not' in el.dataset);
+  }
+</script>

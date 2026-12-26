@@ -1,0 +1,21 @@
+---
+import Page from '../layouts/Page.astro';
+import Photo from '../../kit/Photo.astro';
+import { sermons } from '../../kit/sermons.mjs';
+import { beliefs } from '../facts.js';
+const all = sermons();
+---
+<Page title="What we believe" description="What Faith Alone Church believes: Scripture alone, grace alone, faith alone, Christ alone, to the glory of God alone.">
+  <section class="page-top">
+    <h1>What we believe</h1>
+    <p class="lead">For it is by grace you have been saved through faith, and this not from yourselves; it is the gift of God, not by works, so that no one can boast.<cite>Ephesians 2:8–9</cite></p>
+  </section>
+  <figure class="full short"><Photo src="worship-open-bibles.webp" alt="Three people in a pew following the reading in their Bibles" sizes="(min-width: 60rem) 100vw, 130vw" style="--at: 72%" first /></figure>
+  <section class="band beliefs">
+    {beliefs.map((b) => { const s = all.find((x) => x.id === b.sermon); return (
+      <article id={b.id}>
+        <h2>{b.name}</h2>
+        <div><p class="asks">{b.asks}</p><p>{b.says}</p>{s && <p class="hear"><a href={s.href}>{s.title}</a><span>{s.passage ? `A sermon on ${s.passage}` : 'A sermon'}</span></p>}</div>
+      </article>); })}
+  </section>
+</Page>

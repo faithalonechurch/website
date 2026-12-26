@@ -1,0 +1,26 @@
+---
+import Page from '../layouts/Page.astro';
+import Photo from '../../kit/Photo.astro';
+import { elders, staff } from '../facts.js';
+---
+<Page title="Elders and staff" description="The elders and staff of Faith Alone Church, a test church. Their names and portraits are samples.">
+  <section class="page-top">
+    <h1>Elders and staff</h1>
+    <p class="lead">Be shepherds of God’s flock that is among you, watching over them not out of compulsion, but willingly, as God would have you.<cite>1 Peter 5:2</cite></p>
+  </section>
+  <section class="band">
+    <h2>The elders</h2>
+    <p class="narrow">The elders are chosen by the congregation. They teach, pray, and care for the members of the church. The pastor is one of them.</p>
+    <ul class="people">
+      {elders.map((p, i) => <li><Photo src={p.photo} alt={p.name} sizes="(min-width: 60rem) 52rem, 200vw" style={`--at: ${p.at}`} first={i === 0} /><div><h3>{p.name}</h3><p class="when">{p.role}</p><p>{p.about}</p></div></li>)}
+    </ul>
+  </section>
+  <section class="band lead-band">
+    <h2>The staff</h2>
+    <p class="narrow">The staff serve the church through the week.</p>
+    <ul class="people staff">
+      {staff.map((p) => <li><Photo src={p.photo} alt={p.name} sizes="(min-width: 60rem) 45rem, 80vw" style={`--at: ${p.at}`} /><div><h3>{p.name}</h3><p class="when">{p.role}</p><p>{p.about}</p></div></li>)}
+    </ul>
+    <p class="small sample">The names, the portraits and the duties are samples.</p>
+  </section>
+</Page>

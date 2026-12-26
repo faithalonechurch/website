@@ -1,0 +1,17 @@
+---
+// A photo from src/photos/, made in every size a screen may ask for.
+//   <Photo src="porch.jpg" alt="People talking on the porch" />
+//   sizes  how wide it is on the page, as in HTML: "(min-width: 60rem) 50vw, 100vw". Say it whenever it is not full width.
+//          A photo cropped tall is drawn wider than its box: say more for it
+//   first  true for the photo at the top of a page, so that it loads at once
+// The img takes your class and any other attribute. Its CSS is yours; crop with object-fit and object-position.
+import { Picture } from 'astro:assets';
+const files = import.meta.glob('/src/photos/**/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG}', { eager: true });
+const { src, alt, sizes = '100vw', first = false, ...rest } = Astro.props;
+const file = typeof src === 'string' ? files['/src/photos/' + src]?.default : src;
+if (!file) throw new Error(`<Photo src="${src}">: no such file in src/photos/. There is: ${Object.keys(files).map((f) => f.slice(12)).join(', ') || 'nothing'}`);
+if (alt === undefined) throw new Error(`<Photo src="${src}"> needs alt: what the photo shows, for someone who cannot see it. Say alt="" if it only decorates.`);
+const widths = [480, 800, 1200, 1800, 2400].filter((w) => w < file.width).concat(Math.min(file.width, 2600));
+---
+<Picture src={file} alt={alt} widths={widths} sizes={sizes} formats={['webp']} fallbackFormat="jpeg" quality={68}
+  loading={first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : 'auto'} decoding="async" {...rest} />

@@ -1,3 +1,7 @@
-node_modules
-dist
-.astro
+node_modules/
+dist/
+.astro/
+look/
+# Fetched by every build: see fetch-sermons.mjs
+sermon-pages/
+sermon-pages.new/

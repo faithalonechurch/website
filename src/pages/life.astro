@@ -1,0 +1,37 @@
+---
+import Page from '../layouts/Page.astro';
+import Photo from '../../kit/Photo.astro';
+import { life, outreach } from '../facts.js';
+const [pantry, missions] = outreach;
+---
+<Page title="Church life" description="Small groups, prayer, children, youth, choir, meals and outreach at Faith Alone Church, a test church.">
+  <section class="page-top">
+    <h1>Church life</h1>
+    <p class="lead">And let us consider how to spur one another on to love and good deeds.<cite>Hebrews 10:24</cite></p>
+  </section>
+  <figure class="full short"><Photo src="outside-autumn.webp" alt="The church in autumn, with yellow leaves on the trees" sizes="(min-width: 60rem) 100vw, 150vw" style="--at: 50%" first /></figure>
+  <section class="band wide-two">
+    <div>
+      <h2>Through the week</h2>
+      <p>On Sunday we worship. In the week we study, pray, sing, eat and serve together. Everything here is open to members and visitors alike.</p>
+      <p class="small sample">The days, the times and the events are samples.</p>
+    </div>
+    <ul class="solas week">
+      {[...life, ...outreach].map((l) => <li><a href={`#${l.id}`}><strong>{l.name}</strong><span>{l.when}</span></a></li>)}
+    </ul>
+  </section>
+  <section class="band lead-band">
+    <h2>Together</h2>
+    <ul class="life">
+      {life.map((l) => <li id={l.id}><Photo src={l.photo} alt={l.alt} sizes="(min-width: 60rem) 38vw, 130vw" style={`--at: ${l.at}`} /><h3>{l.name}</h3><p class="when">{l.when}</p><p>{l.says}</p></li>)}
+    </ul>
+  </section>
+  <section class="sermon outreach">
+    <Photo src={pantry.photo} alt={pantry.alt} sizes="(min-width: 60rem) 65vw, 140vw" style={`--at: ${pantry.at}`} />
+    <div>
+      <h2>Outreach</h2>
+      <p class="lead supper">Therefore, as we have opportunity, let us do good to everyone, and especially to the family of faith.<cite>Galatians 6:10</cite></p>
+      {[pantry, missions].map((o) => <div id={o.id}><h3>{o.name}</h3><p class="label">{o.when}</p><p>{o.says}</p></div>)}
+    </div>
+  </section>
+</Page>

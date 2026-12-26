@@ -1,0 +1,14 @@
+---
+// What is inside a sermon page. `page` comes from sermonPage() in kit/sermons.mjs.
+//   <SermonBody page={page} />                 all of it
+//   <SermonBody page={page} part="top" />      its heading alone (h1, date, speaker, or the search box)
+//   <SermonBody page={page} part="main" />     the rest, for when the heading stands somewhere else
+// Its colours and fonts are set in src/styles/sermons.css.
+const { page, part = 'all' } = Astro.props;
+---
+{part !== 'main' && page.styles.map((href) => <link rel="stylesheet" href={href} />)}
+<div>
+  {part !== 'main' && <Fragment set:html={page.top} />}
+  {part !== 'top' && <Fragment set:html={page.main} />}
+</div>
+{part !== 'top' && <Fragment set:html={page.scripts} />}

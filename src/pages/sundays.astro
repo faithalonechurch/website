@@ -1,0 +1,56 @@
+---
+import Page from '../layouts/Page.astro';
+import Photo from '../../kit/Photo.astro';
+import { church, clock } from '../../kit/church.mjs';
+import { order, school, worship } from '../facts.js';
+---
+<Page title="Sundays" description="Sunday school and worship at Faith Alone Church, a test church: the times, the order of worship and the Lord’s Supper.">
+  <section class="page-top">
+    <h1>Sundays</h1>
+    <p class="lead">I was glad when they said to me, “Let us go to the house of the LORD.”<cite>Psalm 122:1</cite></p>
+  </section>
+  <figure class="full short"><Photo src="after-the-service.webp" alt="People of all ages talking outside the church door after worship" sizes="(min-width: 60rem) 100vw, 140vw" style="--at: 40%" first /></figure>
+
+  <section class="band wide-two">
+    <div>
+      <h2>The Lord’s Day</h2>
+      <p class="lead">Sunday is the day Christ rose from the dead. On it the whole church comes together to worship God.</p>
+      <p>Visitors are welcome at Sunday school and at worship. If you are not a Christian, or are not sure, come and listen.</p>
+    </div>
+    <div>
+      <dl class="times">
+        {[school, worship].map((m) => <div><dt>{clock(m.time)}</dt><dd>{m.name}<span>{m.note}</span></dd></div>)}
+      </dl>
+      <p class="where"><strong>{church.place.street}, {church.place.city}</strong></p>
+      <p class="small sample">The times and the address are samples.</p>
+    </div>
+  </section>
+
+  <section class="band lead-band wide-two list-first">
+    <div>
+      <h2>The order of worship</h2>
+      <p>The service follows the same order each week, and all of it comes from the Bible or is measured by it.</p>
+    </div>
+    <ol class="solas order">
+      {order.map((o) => <li><strong>{o.name}</strong><span>{o.says}</span></li>)}
+    </ol>
+  </section>
+
+  <section class="sermon">
+    <Photo src="lords-supper.webp" alt="Elders taking the bread along the pews while the pastor stands behind the table" sizes="(min-width: 60rem) 65vw, 140vw" style="--at: 50%" />
+    <div>
+      <h2>The Lord’s Supper</h2>
+      <p class="lead supper">For as often as you eat this bread and drink this cup, you proclaim the Lord’s death until He comes.<cite>1 Corinthians 11:26</cite></p>
+      <p>We come to the Lord’s Table on the first Sunday of each month.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2>For families</h2>
+    <ul class="life two">
+      <li><Photo src="worship-prayer.webp" alt="People in the pews with their heads bowed, a father holding a sleeping child" sizes="(min-width: 60rem) 45vw, 130vw" style="--at: 70%" /><h3>Children in worship</h3><p>Children worship with their parents. They are part of the church, and a little noise is no trouble.</p></li>
+      <li><Photo src="childrens-class.webp" alt="A teacher reading the Bible to a class of children" sizes="(min-width: 60rem) 45vw, 130vw" style="--at: 22%" /><h3>Sunday school</h3><p>At {clock(school.time)} there are classes for children, youth and adults. The children learn the whole Bible, and the catechism alongside it.</p></li>
+    </ul>
+    <p><a class="more" href="/life/">The rest of the week</a></p>
+  </section>
+</Page>

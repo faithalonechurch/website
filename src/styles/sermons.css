@@ -1,0 +1,14 @@
+/* The sermon pages in this website's look. ChurchKit makes what is inside them. */
+:root {
+  --ck-text: var(--ink); --ck-muted: var(--quiet); --ck-line: var(--line); --ck-surface: #fffdf8;
+  --ck-accent: var(--gold); --ck-on-accent: #fffdf8; --ck-accent-soft: var(--bone);
+  --ck-mark: #f0d68c; --ck-on-mark: var(--ink); --ck-reading: #ece6d6; --ck-shadow: none;
+  --ck-display: var(--serif); --ck-sans: var(--sans); --ck-radius: 0px; --ck-pill-radius: 0px;
+}
+/* The heading stands on black. */
+.ck-top { --ck-text: var(--bone); --ck-muted: #cfc8b8; --ck-line: #e8e4da44; --ck-accent: var(--gold-lit); --ck-on-accent: var(--black); --ck-accent-soft: #e8e4da1c; --ck-surface: #1d1a16; }
+body .ck .ck-row-title { font: 600 1.6875rem/1.1 var(--serif); }
+body .ck.ck-main h2:not([class*='label'], [class*='group'], [class*='kicker']) { font-size: clamp(2rem, 4vw, 2.75rem); }
+body .ck.ck-top h1 { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.04; }
+/* This serif is small for its size, so the headings inside boxes are set larger. */
+body .ck .ck-topic-card :is(b, h3), body .ck .ck-cta b, body .ck .ck-result .ck-title { font: 600 1.4375rem/1.15 var(--serif); letter-spacing: 0; }
