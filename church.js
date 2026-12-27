@@ -11,7 +11,7 @@ export default {
   // Every page that says a time on Sunday reads it from here. Leave `key` as it is: the pages find the meeting by it.
   services: [
     { key: 'school', name: 'Sunday school', day: 'Sunday', time: '09:00', ends: '', note: 'Classes for adults, youth and children' },
-    { key: 'worship', name: 'Worship', day: 'Sunday', time: '10:00', ends: '', note: 'The Lord’s Supper on the first Sunday of the month' },
+    { key: 'worship', name: 'Worship', day: 'Sunday', time: '10:00', ends: '', note: 'The Lord’s Supper every Lord’s Day' },
   ],
   elsewhere: [
     { label: 'YouTube', href: 'https://www.youtube.com/@faithalonechurch' },
