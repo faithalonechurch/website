@@ -1,5 +1,5 @@
 # Builds the website and publishes it at https://faithalone.dev, on every push to main and by hand (Actions, Publish, Run workflow).
-# Run it by hand to bring in new sermons: the build fetches the newest every time.
+# New sermons start it by themselves (sermon-pages.yml). The build fetches the newest every time.
 name: Publish
 on:
   push:

@@ -35,7 +35,7 @@ The picture under a shared link is `sharePicture` in `church.js`. The icon is `s
 
 They are not kept here. Every build first fetches the finished pages from the branch `site` of
 [faithalonechurch/sermons](https://github.com/faithalonechurch/sermons), and shows them below `/sermons/` in this website's design. **A new sermon
-appears at the next build:** in the Actions tab, choose Publish, then Run workflow.
+appears by itself some minutes later:** ChurchKit starts a build when its pages are new (`.github/workflows/sermon-pages.yml`). By hand: in the Actions tab, choose Publish, then Run workflow.
 
 ## On your own computer
 
